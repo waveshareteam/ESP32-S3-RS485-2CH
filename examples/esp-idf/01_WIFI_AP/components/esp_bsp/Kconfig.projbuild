@@ -1,0 +1,25 @@
+menu "RS485 2CH Configuration"
+    choice WS_WIFI_MODE
+        prompt "Wi-Fi mode"
+        default WS_WIFI_AP
+        config WS_WIFI_AP
+            bool "Access point"
+        config WS_WIFI_STA
+            bool "Station"
+    endchoice
+    config WS_AP_SSID
+        string "AP SSID"
+        default "ESP32-S3-RS485-2CH"
+    config WS_AP_PASSWORD
+        string "AP password"
+        default "waveshare"
+    config WS_STA_SSID
+        string "Router SSID"
+        default "YOUR_WIFI_SSID"
+    config WS_STA_PASSWORD
+        string "Router password"
+        default "YOUR_WIFI_PASSWORD"
+    config WS_CH2_AUTO_TEST
+        bool "Send RS485 CH2 test every 2 seconds"
+        default n
+endmenu
