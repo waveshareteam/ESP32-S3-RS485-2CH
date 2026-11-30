@@ -8,7 +8,7 @@
     <a href="LICENSE"><img alt="许可证" src="https://img.shields.io/github/license/waveshareteam/ESP32-S3-RS485-2CH"></a>
   </p>
   <p>
-    <a href="https://www.waveshare.com/esp32-s3-rs485-2ch.htm">🛒 产品</a> &middot;
+    <a href="https://www.waveshare.net/shop/ESP32-S3-RS485-2CH.htm">🛒 产品</a> &middot;
     <a href="https://github.com/waveshareteam/ESP32-S3-RS485-2CH/releases/latest">📦 固件</a> &middot;
     <a href="examples/esp-idf/">🧩 ESP-IDF</a> &middot;
     <a href="examples/arduino/examples/">🔧 Arduino</a> &middot;
