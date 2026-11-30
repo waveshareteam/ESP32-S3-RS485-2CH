@@ -3,7 +3,7 @@
 Timing_RTC Events_State[Timing_events_Number_MAX];       // Set a maximum of Timing_events_Number_MAX timers
 char Event_str[Timing_events_Number_MAX][1000];
 static Timing_RTC Events_State_Default = {0};            // Event initial state
-const unsigned char Event_cycle[8][13] = {"Aperiodicity", "Milliseconds", "Seconds", "Minutes", "Hours", "Everyday", "Weekly", "Monthly"};
+const unsigned char Event_cycle[8][13] = {"Once", "Milliseconds", "Seconds", "Minutes", "Hours", "Daily", "Weekly", "Monthly"};
 
 uint32_t Cycle_duration = 1;
 void RTC_Init(void){
@@ -110,7 +110,7 @@ uint32_t calculate_repetition_gcd(void) {
         if (gcd == 0) {
           gcd = value;
         } else {
-          // 辗转相除法求最大公因数
+          // Find the greatest common divisor using the Euclidean algorithm.
           uint32_t a = gcd, b = value;
           while (b != 0) {
             uint32_t temp = b;
@@ -194,13 +194,13 @@ void TimerEvent_Serial_Set(datetime_t time, Web_Receive* SerialData, Repetition_
     else                                               // RS485 CH1
       len += snprintf(Event_content + len, total_len - len, "&nbsp;&nbsp;&nbsp;&nbsp;RS485&nbsp;CH1&nbsp;Send&nbsp;Data&nbsp;&nbsp;&nbsp;(char):\\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;");
     
-    char temp[SerialData->DataLength * 12 + 1] = {0};  // 每个字节最多4字符 "0xXX "，外加结尾'\0'
+    char temp[SerialData->DataLength * 12 + 1] = {0};  // Allow room for each "0xXX " token and the terminating null byte.
     if (SerialData->DataType == 1) {  // hex
       for (int i = 0; i < SerialData->DataLength; i++) {
         char hex_byte[6];
         snprintf(hex_byte, sizeof(hex_byte), "0x%02X ", SerialData->SerialData[i]);
         strcat(temp, hex_byte);
-        // 每10个字节添加换行和缩进
+        // Insert a newline and indentation every 10 bytes.
         if ((i + 1) % 10 == 0 && (i + 1) < SerialData->DataLength) {
             strcat(temp, "\\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;");
         }
@@ -265,7 +265,7 @@ void TimerEvent_printf_ALL(void)
 void TimerEvent_Del(Timing_RTC event){
   printf("Example Delete an RTC event%d\r\n\r\n",event.Event_Number);
   uint8_t Event_Number = event.Event_Number - 1;
-  if (Events_State[Event_Number].Web_Data.SerialData) {                // 清除
+  if (Events_State[Event_Number].Web_Data.SerialData) {                // Free the event payload.
     free(Events_State[Event_Number].Web_Data.SerialData);
     Events_State[Event_Number].Web_Data.SerialData = NULL;
   }

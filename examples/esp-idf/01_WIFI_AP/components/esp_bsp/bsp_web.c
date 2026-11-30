@@ -150,7 +150,7 @@ static esp_err_t time_events(httpd_req_t *req)
     cJSON *obj=cJSON_CreateObject();
     if (!obj) return ESP_ERR_NO_MEM;
     cJSON_AddStringToObject(obj,"time",clock);
-    static const char *cycles[]={"Aperiodicity","Milliseconds","Seconds","Minutes","Hours","Everyday","Weekly","Monthly"};
+    static const char *cycles[]={"Once","Milliseconds","Seconds","Minutes","Hours","Daily","Weekly","Monthly"};
     char *description=malloc(6500);
     if (!description) { cJSON_Delete(obj); return ESP_ERR_NO_MEM; }
     xSemaphoreTake(event_mutex,portMAX_DELAY);
